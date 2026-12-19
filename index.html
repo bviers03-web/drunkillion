@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drunkillion party game</title>
+<meta name="claude:search" content="Drunkillion is a comedy trivia party game. Type one answer, or tap one, against a 25 second clock, and the less obvious your correct answer, the more points it scores. Points make Gary the raccoon drunker across seven levels while neon liquid fills the screen. Play solo, a daily round, or pass one device around with friends. Retro 8-bit pixel-art look in neon green, orange, red and purple. Similar genre to Krillion and other rare-answer trivia.">
+<meta name="theme-color" content="#120c18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+20&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="home" class="lv0">
+
+<div id="bar" aria-hidden="true"></div>
+<div id="liquid" aria-hidden="true">
+  <div class="wave"></div><div class="crest"></div>
+  <i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
+
+<nav id="top">
+  <button id="homeBtn" class="pill" data-do="leave">Home</button>
+  <claude-share></claude-share>
+  <button id="soundBtn" class="pill" data-do="sound" aria-pressed="true">Sound on</button>
+</nav>
+
+<main id="screen"></main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="overlay" role="dialog" aria-modal="true" aria-labelledby="upName" hidden></div>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<dialog id="how" aria-labelledby="howTitle">
+  <h2 id="howTitle" tabindex="-1" autofocus>How to play</h2>
+  <ol>
+    <li><b>Read the prompt.</b> Something like “A kind of cheese”. You have 25 seconds.</li>
+    <li><b>Type one answer.</b> A wrong one is final, so no panic-typing “Swiss Cheddar”.</li>
+    <li><b>Go obscure.</b> Every right answer scores, but the less obvious it is, the higher the shelf and the bigger the points.</li>
+    <li><b>Get Gary drunk.</b> Gary drinks points. Seven rounds, seven levels, one raccoon.</li>
+  </ol>
+  <div id="shelfKey"></div>
+  <p><b>Double shot</b> works once a night: double points if you’re right, minus 40 if you’re not. <b>Twists</b> turn up at random: happy hour, the shot clock and a very picky bouncer.</p>
+  <p><b>Tap rounds</b> break things up with true or false, trivia, would you rather and questions about your terrible taste. <b>Autocorrect</b> spots typos as you go: press the tick or Tab to take it, or “Keep mine” to refuse.</p>
+  <h3>With friends</h3>
+  <p><b>Same Round:</b> everyone answers the same prompt, passing the device. No repeats. If the bouncer is wrong, the table can vote an answer in.<br><b>Hot Keg:</b> answer, then pass it on fast. Whoever is holding the keg when it blows loses 50.</p>
+  <p class="fine">Only the raccoon drinks, and he only drinks points. No alcohol is needed to play or to win. Shelves are ranked by hand, so feel free to argue with them.</p>
+  <button class="btn" data-do="closeHow">Got it</button>
+</dialog>
+
+<dialog id="quit" aria-labelledby="quitTitle">
+  <h2 id="quitTitle">Leave the bar?</h2>
+  <p>This game won’t be saved. Gary will pretend not to be hurt.</p>
+  <div class="row"><button class="btn" data-do="stay">Keep playing</button><button class="btn ghost" data-do="quitNow">Leave</button></div>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/prompts2.js"></script>
+<script src="js/choices.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/pixel.js"></script>
+<script src="js/gary.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
